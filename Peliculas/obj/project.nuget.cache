@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "HVJI2TQC9Do=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Usuario\\Pictures\\Sena\\Blazor\\Peliculas\\Peliculas\\Peliculas.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Usuario\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.7\\microsoft.aspnetcore.app.internal.assets.10.0.7.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,25 @@
+﻿
+<div class="tarjetaPelicula">
+	<img src="@pelicula.Ruta" alt="@pelicula.Nombre" />
+	<h3>@pelicula.Nombre</h3>
+	<p>@pelicula.Genero</p>
+	<p>@pelicula.FechaLanzamiento.ToString("dd/MM/yyyy")</p>
+	<div class="boton">
+		<button @onclick="Guardar" class="btn">Guardar</button>
+	</div>
+	
+
+</div>
+@code {
+	[Parameter]
+	public Pelicula pelicula { get; set; }
+
+	[Parameter]
+	public EventCallback<Pelicula>PeliculaGuardada{ get; set; }
+
+	public async Task Guardar()
+	{
+		await PeliculaGuardada.InvokeAsync(pelicula);
+
+	}
+}

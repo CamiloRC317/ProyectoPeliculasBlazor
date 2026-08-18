@@ -1,0 +1,51 @@
+﻿@page "/counter"
+@using Peliculas.Components.Combinados
+@rendermode InteractiveServer
+@inject PeliculaDAO peliculaDAO
+
+<PageTitle>Counter</PageTitle>
+
+<h1 class="titulo">PELICULAS GUARDADAS</h1>
+<div class="peliculas">
+	@if (guardadas is null)
+	{
+		<h4>No hay peliculas guardadas</h4>
+	}
+	else
+	{
+		@foreach(var x in guardadas)
+		{
+			<TarjetaPelicula pelicula="x"/>
+		}
+	}
+
+</div>
+
+@code{
+
+	List<Pelicula>? guardadas = new List<Pelicula>();
+
+
+	public List<Pelicula> ObtenerPelis()
+	{
+		return peliculaDAO.ObtenerPeliculas();
+	}
+
+	public List<Pelicula> ObtenerPelisGuardadas()
+	{
+		List<Pelicula>? guardadas = new List<Pelicula>();
+		foreach(var x in ObtenerPelis())
+		{
+			if (x.Guardado)
+			{
+				guardadas.Add(x);
+			}
+		}
+		return guardadas;
+	}
+
+	protected override void OnInitialized()
+	{
+		guardadas = ObtenerPelisGuardadas();
+	}
+}

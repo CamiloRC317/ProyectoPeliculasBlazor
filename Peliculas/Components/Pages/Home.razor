@@ -1,0 +1,29 @@
+﻿@page "/"
+@using Peliculas.Components.Combinados
+@rendermode InteractiveServer
+@inject PeliculaDAO peliculaDAO
+
+<PageTitle>Peliculas</PageTitle>
+
+<h1 class="titulo">LO MEJOR EN PELICULAS</h1>
+
+<div class="peliculas">
+	@foreach(var x in ObtenerPelis())
+	{
+		<TarjetaPelicula pelicula = "x" PeliculaGuardada="PeliculaGuardada" />
+	}
+</div>
+
+@code{
+
+	public List<Pelicula> ObtenerPelis()
+	{
+		return peliculaDAO.ObtenerPeliculas();
+	}
+	public void PeliculaGuardada(Pelicula pelicula)
+	{
+		peliculaDAO.actualizarPeli(pelicula);
+		Console.WriteLine("Se guardo correctamente");
+	}
+
+}
